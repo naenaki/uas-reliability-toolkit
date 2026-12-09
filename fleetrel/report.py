@@ -10,11 +10,15 @@ import matplotlib
 matplotlib.use("Agg")  # render to files, no window
 import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 from .insights import NFF_ALERT, NFF_MIN_COUNT, key_findings  # noqa: E402
 from .reliability import component_reliability, failure_mode_pareto, monthly_removal_rate, watch_list  # noqa: E402
+from .conditions import site_comparison  # noqa: E402
 from .returns import Dataset, add_aging, open_backlog, repeat_serials, validate_returns  # noqa: E402
+from .weibull import lot_screen, lot_weibull, unreliability, weibull_by_mode  # noqa: E402
 
 BLUE = "#257de0"
 GRAY = "#c4c4c4"
@@ -122,6 +126,78 @@ def chart_nff(rel: pd.DataFrame, img_dir) -> str:
     return _export(fig, "nff_rate", img_dir)
 
 
+SERIES = ["#257de0", "#f47230", "#00b894"]  # fixed categorical order: blue, orange, aqua
+
+
+def _life_curves(ax, curves, max_hours):
+    """curves: list of (label, fit dict). Plots % of units failed vs hours on the unit."""
+    hours = np.linspace(1, max_hours, 300)
+    for (label, fit), color in zip(curves, SERIES):
+        pct = unreliability(fit["beta"], fit["eta"], hours) * 100
+        ax.plot(hours, pct, color=color, linewidth=2, label=f"{label} (β = {fit['beta']:.2f})")
+        ax.text(hours[-1], pct[-1], f"  {label}", color=TEXT, fontsize=9, va="center")
+    ax.set_xlabel("Hours on the unit")
+    ax.set_ylabel("% of units failed")
+    ax.set_xlim(0, max_hours * 1.3)
+    ax.set_ylim(0, None)
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+    _clean_axes(ax, "y")
+
+
+def chart_lot(ds: Dataset, part_number: str, lot: str, name: str, img_dir) -> str:
+    fits = lot_weibull(ds, part_number, lot)
+    curves = [(f"Lot {lot}", fits["lot"])] + ([("All other lots", fits["others"])] if fits["others"] else [])
+    fig, ax = plt.subplots(figsize=(8, 3.2))
+    _life_curves(ax, curves, 1000)
+    ax.set_title(f"{name}: lot {lot} vs other lots (Weibull fit, all confirmed failures)",
+                 loc="left", fontsize=11)
+    return _export(fig, f"lot_{lot}", img_dir)
+
+
+def chart_wearout(wb: pd.DataFrame, img_dir) -> str:
+    wear = wb[wb["pattern"] == "Wear-out"].head(3)
+    curves = [(f"{r.name}: {r.failure_mode}", r._asdict()) for r in wear.itertuples()]
+    fig, ax = plt.subplots(figsize=(8, 3.2))
+    _life_curves(ax, curves, 2000)
+    for (label, fit), color in zip(curves, SERIES):
+        ax.plot([fit["b10_life"]], [10], marker="o", markersize=7, color=color,
+                markeredgecolor="white", markeredgewidth=2, zorder=3)
+    ax.axhline(10, color=MUTED, linewidth=0.8, linestyle="--")
+    ax.text(0, 10, " 10% failed (B10 life at dots)", color=MUTED, fontsize=8, va="bottom")
+    ax.set_title("Wear-out modes: failures climb with hours on the part", loc="left", fontsize=11)
+    return _export(fig, "wearout", img_dir)
+
+
+def chart_sites(sc: pd.DataFrame, img_dir) -> str:
+    """Heatmap: each site's failure rate relative to the rest of the fleet, per failure mode."""
+    df = sc.assign(label=sc["name"] + ": " + sc["failure_mode"])
+    grid = df.pivot(index="label", columns="site", values="ratio")
+    flagged = df.pivot(index="label", columns="site", values="flagged")
+    order = df.groupby("label")["ratio"].max().sort_values(ascending=False).index
+    grid, flagged = grid.loc[order], flagged.loc[order]
+    # log2 so that 2x higher and 2x lower are equally far from "same as fleet"
+    values = np.log2(grid.replace(0, 0.25).clip(0.25, 8).astype(float))
+
+    cmap = LinearSegmentedColormap.from_list("div", ["#257de0", "#e8e8e8", "#f47230"])
+    fig, ax = plt.subplots(figsize=(8, 0.32 * len(grid) + 1.2))
+    ax.imshow(values, cmap=cmap, vmin=-3, vmax=3, aspect="auto")
+    for i in range(grid.shape[0]):
+        for j in range(grid.shape[1]):
+            v = grid.iat[i, j]
+            txt = "∞" if np.isinf(v) else f"{v:.1f}×"
+            ax.text(j, i, txt + (" ◆" if flagged.iat[i, j] else ""), ha="center", va="center",
+                    fontsize=8, color=TEXT, fontweight="bold" if flagged.iat[i, j] else "normal")
+    ax.set_xticks(range(grid.shape[1]), grid.columns)
+    ax.set_yticks(range(grid.shape[0]), grid.index, fontsize=8)
+    ax.tick_params(length=0)
+    ax.xaxis.tick_top()
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title("Failure rate vs. rest of fleet (orange = higher, blue = lower, ◆ = flagged)",
+                 loc="left", fontsize=11, pad=24)
+    return _export(fig, "sites", img_dir)
+
+
 def _table(df: pd.DataFrame, empty_msg: str = "None.") -> str:
     if df.empty:
         return f"<p class='muted'>{html.escape(empty_msg)}</p>"
@@ -145,6 +221,49 @@ h1{font-size:26px;margin:0 0 4px} h2{font-size:18px;margin:36px 0 10px;border-bo
 .tbl td{border-bottom:1px solid #eee;padding:5px 8px}
 svg{max-width:100%;height:auto} .chart{margin:12px 0 24px}
 """
+
+
+def _life_sections(ds: Dataset, img) -> str:
+    """Weibull, lot and site sections. Only shown when the data supports them."""
+    parts = []
+    names = dict(zip(ds.components["part_number"], ds.components["name"]))
+    if ds.has_life_data:
+        wb = weibull_by_mode(ds)
+        wb_tbl = pd.DataFrame({
+            "Component": wb["name"], "Failure mode": wb["failure_mode"], "Failures": wb["n_failures"],
+            "Suspensions": wb["n_suspensions"], "β": wb["beta"].map("{:.2f}".format),
+            "β 95% CI": [f"{lo:.2f}–{hi:.2f}" for lo, hi in zip(wb["beta_lo"], wb["beta_hi"])],
+            "B10 life (h)": wb["b10_life"].map("{:,.0f}".format), "Pattern": wb["pattern"]})
+        parts.append(f"""<h2>Life analysis (Weibull)</h2>
+<p class="muted">How failure likelihood changes with hours on the part. β &lt; 1: early-life (quality escape);
+β ≈ 1: random (handling, environment); β &gt; 1: wear-out (candidate for scheduled replacement). A pattern is
+only assigned when the whole 95% interval agrees. Fit by maximum likelihood, counting units still flying as
+suspensions. B10 life = hours by which 10% of units fail from that mode.</p>
+<div class="chart">{chart_wearout(wb, img)}</div>{_table(wb_tbl)}""")
+
+        lots = lot_screen(ds)
+        flagged = lots[lots["flagged"]]
+        charts = "".join(f"<div class=\"chart\">{chart_lot(ds, r.part_number, r.lot, names[r.part_number], img)}</div>"
+                         for r in flagged.itertuples())
+        lot_tbl = lots.head(max(5, len(flagged))).assign(
+            p_value=lambda d: d["p_value"].map(lambda v: "–" if pd.isna(v) else ("<0.0001" if v < 1e-4 else f"{v:.4f}")),
+            flagged=lambda d: d["flagged"].map({True: "YES", False: ""}))
+        parts.append(f"""<h2>Supplier lots</h2>
+<p class="muted">Each lot's failure rate per unit hour compared with all other lots of the same part.
+Flagged at ≥2× with 3+ failures and significance after Bonferroni correction. Top lots by ratio shown.</p>
+{charts}{_table(lot_tbl)}""")
+
+    if ds.has_sites:
+        sc = site_comparison(ds)
+        if not sc.empty:
+            sc_tbl = sc[sc["flagged"]][["name", "failure_mode", "site", "climate", "failures", "expected",
+                                        "rate_per_1000_fh", "rest_rate_per_1000_fh", "ratio"]]
+            parts.append(f"""<h2>Sites and operating conditions</h2>
+<p class="muted">Confirmed failures per 1,000 FH at each site compared with the rest of the fleet, for every
+failure mode with 3+ failures. Big ratios on small counts are common by chance; only ◆ cells passed the
+significance test.</p>
+<div class="chart">{chart_sites(sc, img)}</div>{_table(sc_tbl, "No site differences passed the significance test.")}""")
+    return "\n".join(parts)
 
 
 def build_report(ds: Dataset, out_path: str | Path, as_of=None, sla_days: int = 14,
@@ -231,6 +350,8 @@ when the rise is at least 1.5x, has 3+ removals, and is statistically unlikely t
 <h2>Where failures come from</h2>
 <div class="chart">{chart_pareto(pareto, img)}</div>
 <div class="chart">{chart_component_rates(rel, img)}</div>
+
+{_life_sections(ds, img)}
 
 <h2>No Fault Found</h2>
 <p class="muted">Parts removed in the field that tested good. A high rate points to a troubleshooting or
