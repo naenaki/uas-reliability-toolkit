@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SEED = 42
+SEED = 3
 FLEET_SIZE = 40
 START = "2025-01-01"
 END = "2026-11-30"  # the dataset's "as of" date
@@ -79,7 +79,7 @@ CATALOG = {
 }
 
 ESC_SPIKE_START = pd.Timestamp("2026-08-01")
-ESC_SPIKE_EXTRA_RATE = 0.20  # extra over-temp removals per 1,000 unit flight hours
+ESC_SPIKE_EXTRA_RATE = 0.35  # extra over-temp removals per 1,000 unit flight hours
 ROGUE_SERIAL = "BAT-400-SN01337"
 
 

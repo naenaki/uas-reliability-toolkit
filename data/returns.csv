@@ -1,164 +1,183 @@
 rma_id,aircraft_id,part_number,serial_number,reported_symptom,date_removed,date_received,date_dispositioned,status,finding,failure_mode,root_cause_category,disposition,aircraft_hours_at_removal
-RMA-2025-0001,AC-010,LCH-700,LCH-700-SN27830,Release fault,2025-01-04,2025-01-07,2025-01-19,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,23.2
-RMA-2025-0002,AC-024,PRP-300,PRP-300-SN49456,Vibration alert,2025-01-06,2025-01-09,2025-01-27,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,48.1
-RMA-2025-0003,AC-034,ESC-200,ESC-200-SN69830,ESC fault code,2025-01-21,2025-01-26,2025-02-01,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,9.2
-RMA-2025-0004,AC-024,RAD-800,RAD-800-SN24645,Link dropout,2025-02-07,2025-02-11,2025-03-04,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,85.9
-RMA-2025-0005,AC-028,RAD-800,RAD-800-SN12758,Low RSSI,2025-02-21,2025-02-18,2025-03-03,Dispositioned,No Fault Found,,,Return to Stock,64.5
-RMA-2025-0006,AC-009,GPS-500,GPS-500-SN24656,Position accuracy degraded,2025-03-17,2025-03-20,2025-04-02,Dispositioned,No Fault Found,,,Return to Stock,32.6
-RMA-2025-0007,AC-034,PRP-300,PRP-300-SN22939,Vibration alert,2025-04-01,2025-04-05,2025-04-23,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,227.6
-RMA-2025-0008,AC-006,MTR-100,MTR-100-SN90090,Abnormal noise,2025-04-04,2025-04-09,2025-04-19,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,103.6
-RMA-2025-0009,AC-028,BAT-400,BAT-400-SN12117,Cell voltage imbalance,2025-04-07,2025-04-12,2025-05-15,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,170.5
-RMA-2025-0010,AC-021,PRP-300,PRP-300-SN53786,Damage found on preflight,2025-04-15,2025-04-18,2025-05-28,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,59.5
-RMA-2025-0011,AC-017,MTR-100,MTR-100-SN35336,Motor temperature high,2025-04-17,2025-04-20,2025-06-08,Dispositioned,Confirmed Failure,Magnet delamination,Manufacturing,Return to Vendor,9.7
-RMA-2025-0012,AC-001,MTR-100,MTR-100-SN11492,Motor temperature high,2025-04-28,2025-05-03,2025-05-09,Dispositioned,No Fault Found,,,Return to Stock,173.0
-RMA-2025-0013,AC-027,PRP-300,PRP-300-SN16612,Vibration alert,2025-05-10,2025-05-11,2025-05-22,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,48.8
-RMA-2025-0014,AC-010,ESC-200,ESC-200-SN18842,Thrust loss warning,2025-05-12,2025-05-14,2025-05-29,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,218.3
-RMA-2025-0015,AC-018,MTR-100,MTR-100-SN75225,Motor temperature high,2025-05-15,2025-05-18,2025-06-05,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,82.2
-RMA-2025-0016,AC-009,RAD-800,RAD-800-SN12999,Low RSSI,2025-05-20,2025-05-25,2025-06-09,Dispositioned,No Fault Found,,,Return to Stock,151.0
-RMA-2025-0017,AC-034,MTR-100,MTR-100-SN14559,Abnormal noise,2025-05-24,2025-05-25,2025-06-24,Dispositioned,No Fault Found,,,Return to Stock,254.2
-RMA-2025-0018,AC-027,RAD-800,RAD-800-SN26553,Low RSSI,2025-05-30,2025-05-31,2025-06-10,Dispositioned,No Fault Found,,,Return to Stock,47.5
-RMA-2025-0019,AC-024,PRP-300,PRP-300-SN11432,Vibration alert,2025-06-01,2025-06-06,2025-08-01,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,297.6
-RMA-2025-0020,AC-028,MTR-100,MTR-100-SN67008,Motor temperature high,2025-06-04,2025-06-08,2025-06-30,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,286.4
-RMA-2025-0021,AC-001,LCH-700,LCH-700-SN42258,Latch position sensor error,2025-06-27,2025-06-30,2025-07-11,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,271.2
-RMA-2025-0022,AC-029,LCH-700,LCH-700-SN19029,Latch position sensor error,2025-06-30,2025-07-02,2025-07-17,Dispositioned,No Fault Found,,,Return to Stock,186.2
-RMA-2025-0023,AC-009,ESC-200,ESC-200-SN18394,Thrust loss warning,2025-07-02,2025-07-06,2025-08-20,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,232.4
-RMA-2025-0024,AC-018,BAT-400,BAT-400-SN48289,Swelling observed,2025-07-06,2025-07-11,2025-07-21,Dispositioned,No Fault Found,,,Return to Stock,268.1
-RMA-2025-0025,AC-016,PRP-300,PRP-300-SN76639,Damage found on preflight,2025-07-08,2025-07-09,2025-07-22,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,3.0
-RMA-2025-0026,AC-021,LCH-700,LCH-700-SN88926,Release fault,2025-07-14,2025-07-18,2025-09-08,Dispositioned,Confirmed Failure,Position sensor failure,Manufacturing,Return to Vendor,218.2
-RMA-2025-0027,AC-021,PRP-300,PRP-300-SN35481,Damage found on preflight,2025-07-14,2025-07-16,2025-08-10,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,217.6
-RMA-2025-0028,AC-013,BAT-400,BAT-400-SN24493,Low capacity warning,2025-07-28,2025-08-02,2025-08-09,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,19.2
-RMA-2025-0029,AC-023,MTR-100,MTR-100-SN26363,Motor temperature high,2025-08-07,2025-08-11,2025-08-25,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,348.2
-RMA-2025-0030,AC-010,MTR-100,MTR-100-SN77325,Abnormal noise,2025-08-11,2025-08-13,2025-08-22,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,417.2
-RMA-2025-0031,AC-010,BAT-400,BAT-400-SN65065,Cell voltage imbalance,2025-08-12,2025-08-13,2025-08-19,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,408.5
-RMA-2025-0032,AC-023,BAT-400,BAT-400-SN37327,Cell voltage imbalance,2025-08-14,2025-08-18,2025-08-28,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,329.6
-RMA-2025-0033,AC-011,MTR-100,MTR-100-SN31819,Motor temperature high,2025-08-16,2025-08-17,2025-09-22,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,49.3
-RMA-2025-0034,AC-011,PRP-300,PRP-300-SN72348,Vibration alert,2025-08-18,2025-08-20,2025-09-09,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,70.7
-RMA-2025-0035,AC-006,PRP-300,PRP-300-SN79085,Damage found on preflight,2025-08-19,2025-08-21,2025-08-28,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,308.7
-RMA-2025-0036,AC-034,PRP-300,PRP-300-SN65985,Vibration alert,2025-08-19,2025-08-20,2025-08-30,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,400.1
-RMA-2025-0037,AC-030,BAT-400,BAT-400-SN01337,Low capacity warning,2025-08-27,2025-08-30,2025-09-16,Dispositioned,No Fault Found,,,Return to Stock,199.2
-RMA-2025-0038,AC-029,PRP-300,PRP-300-SN31428,Vibration alert,2025-08-28,2025-08-31,2025-09-18,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,296.1
-RMA-2025-0039,AC-023,ESC-200,ESC-200-SN90503,ESC fault code,2025-08-29,2025-09-02,2025-09-09,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,328.3
-RMA-2025-0040,AC-011,GPS-500,GPS-500-SN43313,GNSS dropout,2025-09-01,2025-09-05,2025-09-30,Dispositioned,Confirmed Failure,Receiver failure,Manufacturing,Return to Vendor,90.9
-RMA-2025-0041,AC-021,BAT-400,BAT-400-SN17590,Cell voltage imbalance,2025-09-06,2025-09-10,2025-11-16,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,367.8
-RMA-2025-0042,AC-029,PRP-300,PRP-300-SN11592,Damage found on preflight,2025-09-19,2025-09-21,2025-11-21,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,376.0
-RMA-2025-0043,AC-040,ESC-200,ESC-200-SN12524,Thrust loss warning,2025-09-20,2025-09-24,2025-10-20,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,426.3
-RMA-2025-0044,AC-013,ESC-200,ESC-200-SN76994,Motor desync,2025-09-21,2025-09-26,2025-10-03,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,136.9
-RMA-2025-0045,AC-017,BAT-400,BAT-400-SN89455,Low capacity warning,2025-09-23,2025-09-28,2025-11-16,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,267.6
-RMA-2025-0046,AC-029,PRP-300,PRP-300-SN44419,Damage found on preflight,2025-09-23,2025-09-27,2025-10-03,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,343.9
-RMA-2025-0047,AC-028,PRP-300,PRP-300-SN70382,Damage found on preflight,2025-09-24,2025-09-29,2025-10-08,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,441.2
-RMA-2025-0048,AC-004,PRP-300,PRP-300-SN86245,Damage found on preflight,2025-09-25,2025-09-28,2025-12-03,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,238.5
-RMA-2025-0049,AC-040,RAD-800,RAD-800-SN93017,Low RSSI,2025-09-26,2025-09-29,2025-10-12,Dispositioned,Confirmed Failure,Connector corrosion,Handling/Ops,Repair,398.1
-RMA-2025-0050,AC-002,LCH-700,LCH-700-SN15585,Latch position sensor error,2025-09-27,2025-09-29,2025-10-18,Dispositioned,No Fault Found,,,Return to Stock,77.4
-RMA-2025-0051,AC-035,PRP-300,PRP-300-SN28171,Damage found on preflight,2025-09-29,2025-10-03,2025-12-07,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,412.1
-RMA-2025-0052,AC-040,RAD-800,RAD-800-SN56135,Low RSSI,2025-10-02,2025-10-05,2025-10-28,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,457.0
-RMA-2025-0053,AC-037,RAD-800,RAD-800-SN96029,Low RSSI,2025-10-09,2025-10-13,2025-11-22,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,9.3
-RMA-2025-0054,AC-012,ESC-200,ESC-200-SN81955,Motor desync,2025-10-10,2025-10-11,2025-10-20,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,448.3
-RMA-2025-0055,AC-028,PRP-300,PRP-300-SN78015,Damage found on preflight,2025-10-11,2025-10-14,2025-11-03,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,525.1
-RMA-2025-0056,AC-014,PRP-300,PRP-300-SN33851,Damage found on preflight,2025-10-20,2025-10-24,2025-12-24,Dispositioned,No Fault Found,,,Return to Stock,93.6
-RMA-2025-0057,AC-009,BAT-400,BAT-400-SN93391,Cell voltage imbalance,2025-10-25,2025-10-29,2025-11-02,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,361.4
-RMA-2025-0058,AC-021,BAT-400,BAT-400-SN26164,Cell voltage imbalance,2025-10-26,2025-10-28,2025-11-15,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,409.6
-RMA-2025-0059,AC-029,RAD-800,RAD-800-SN87944,Low RSSI,2025-11-04,2025-11-07,2025-11-23,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,479.9
-RMA-2025-0060,AC-027,PRP-300,PRP-300-SN47388,Vibration alert,2025-11-11,2025-11-15,2025-12-03,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,328.1
-RMA-2025-0061,AC-039,GPS-500,GPS-500-SN77189,GNSS dropout,2025-11-20,2025-11-24,2025-12-17,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,408.2
-RMA-2025-0062,AC-034,GPS-500,GPS-500-SN31996,GNSS dropout,2025-11-24,2025-11-26,2025-12-18,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,578.7
-RMA-2025-0063,AC-029,RAD-800,RAD-800-SN20465,Low RSSI,2025-11-25,2025-11-27,2025-12-02,Dispositioned,Confirmed Failure,Connector corrosion,Handling/Ops,Repair,447.3
-RMA-2025-0064,AC-023,ESC-200,ESC-200-SN28073,Thrust loss warning,2025-12-09,2025-12-10,2025-12-18,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,576.1
-RMA-2025-0065,AC-012,BAT-400,BAT-400-SN58057,Swelling observed,2025-12-11,2025-12-12,2026-01-04,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,584.0
-RMA-2025-0066,AC-031,PRP-300,PRP-300-SN33505,Damage found on preflight,2025-12-15,2025-12-20,2026-01-05,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,87.5
-RMA-2025-0067,AC-031,PRP-300,PRP-300-SN56450,Damage found on preflight,2025-12-16,2025-12-18,2025-12-28,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,111.5
-RMA-2025-0068,AC-008,ESC-200,ESC-200-SN37910,ESC fault code,2025-12-18,2025-12-22,2026-01-04,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,412.0
-RMA-2025-0069,AC-027,IMU-600,IMU-600-SN63759,Sensor health warning,2025-12-19,2025-12-23,2025-12-31,Dispositioned,Confirmed Failure,Vibration-induced damage,Design,Send to Engineering,371.7
-RMA-2025-0070,AC-012,IMU-600,IMU-600-SN15517,Sensor health warning,2025-12-19,2025-12-22,2025-12-28,Dispositioned,Confirmed Failure,Sensor drift,Wear-out,Scrap,583.2
-RMA-2025-0071,AC-002,MTR-100,MTR-100-SN74304,Motor temperature high,2025-12-20,2025-12-21,2026-01-10,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,241.9
-RMA-2025-0072,AC-019,ESC-200,ESC-200-SN19540,ESC fault code,2025-12-21,2025-12-22,2026-01-05,Dispositioned,No Fault Found,,,Return to Stock,250.0
-RMA-2025-0073,AC-004,PRP-300,PRP-300-SN26884,Damage found on preflight,2025-12-27,2025-12-31,2026-01-13,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,392.0
-RMA-2026-0001,AC-010,BAT-400,BAT-400-SN28216,Low capacity warning,2026-01-01,2026-01-05,2026-03-15,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,688.6
-RMA-2026-0002,AC-034,PRP-300,PRP-300-SN11489,Damage found on preflight,2026-01-01,2026-01-03,2026-01-21,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,675.0
-RMA-2026-0003,AC-020,RAD-800,RAD-800-SN56688,Low RSSI,2026-01-02,2026-01-03,2026-01-10,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,303.2
-RMA-2026-0004,AC-008,PRP-300,PRP-300-SN20430,Damage found on preflight,2026-01-06,2026-01-10,2026-01-22,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,422.6
-RMA-2026-0005,AC-030,MTR-100,MTR-100-SN85165,High vibration alert,2026-01-08,2026-01-13,2026-01-25,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,478.5
-RMA-2026-0006,AC-009,IMU-600,IMU-600-SN88526,Sensor health warning,2026-01-10,2026-01-12,2026-03-16,Dispositioned,No Fault Found,,,Return to Stock,583.9
-RMA-2026-0007,AC-005,RAD-800,RAD-800-SN76053,Low RSSI,2026-02-03,2026-02-06,2026-02-11,Dispositioned,No Fault Found,,,Return to Stock,259.4
-RMA-2026-0008,AC-037,PRP-300,PRP-300-SN63643,Vibration alert,2026-02-06,2026-02-10,2026-03-01,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,235.7
-RMA-2026-0009,AC-039,BAT-400,BAT-400-SN63943,Swelling observed,2026-02-09,2026-02-11,2026-02-25,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,535.8
-RMA-2026-0010,AC-012,PRP-300,PRP-300-SN97671,Vibration alert,2026-02-10,2026-02-15,2026-02-27,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,681.9
-RMA-2026-0011,AC-030,PRP-300,PRP-300-SN19740,Vibration alert,2026-02-19,2026-02-21,2026-05-10,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,508.1
-RMA-2026-0012,AC-016,PRP-300,PRP-300-SN17100,Vibration alert,2026-02-20,2026-02-24,2026-03-09,Dispositioned,No Fault Found,,,Return to Stock,365.6
-RMA-2026-0013,AC-022,BAT-400,BAT-400-SN01337,Swelling observed,2026-02-25,2026-03-02,2026-03-20,Dispositioned,No Fault Found,,,Return to Stock,330.0
-RMA-2026-0014,AC-035,BAT-400,BAT-400-SN94279,Cell voltage imbalance,2026-02-28,2026-03-05,2026-03-19,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,,686.2
-RMA-2026-0015,AC-032,RAD-800,RAD-800-SN81640,Link dropout,2026-03-04,2026-03-05,2026-03-19,Dispositioned,No Fault Found,,,Return to Stock,341.9
-RMA-2026-0016,AC-035,LCH-700,LCH-700-SN40532,Release fault,2026-03-05,2026-03-06,2026-03-30,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,740.7
-RMA-2026-0017,AC-015,GPS-500,GPS-500-SN52415,GNSS dropout,2026-03-10,2026-03-14,2026-03-25,Dispositioned,No Fault Found,,,Return to Stock,596.4
-RMA-2026-0018,AC-003,BAT-400,BAT-400-SN26527,Swelling observed,2026-03-11,2026-03-16,2026-04-11,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,303.0
-RMA-2026-0019,AC-005,BAT-400,BAT-400-SN90707,Swelling observed,2026-03-16,2026-03-17,2026-04-06,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,315.6
-RMA-2026-0020,AC-024,MTR-100,MTR-100-SN71111,Abnormal noise,2026-03-18,2026-03-21,2026-04-03,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,809.7
-RMA-2026-0021,AC-035,BAT-400,BAT-400-SN41339,Swelling observed,2026-03-18,2026-03-23,2026-04-08,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,763.1
-RMA-2026-0022,AC-019,BAT-400,BAT-400-SN18570,Cell voltage imbalance,2026-03-21,2026-03-24,2026-03-31,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,415.8
-RMA-2026-0023,AC-019,BAT-400,BAT-400-SN31808,Low capacity warning,2026-03-22,2026-03-27,2026-04-03,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,437.9
-RMA-2026-0024,AC-019,BAT-400,BAT-400-SN01337,Cell voltage imbalance,2026-03-23,2026-03-28,2026-04-10,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,421.5
-RMA-2026-0025,AC-040,PRP-300,PRP-300-SN52231,Damage found on preflight,2026-03-25,2026-03-30,2026-04-19,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,717.3
-RMA-2026-0026,AC-037,GPS-500,GPS-500-SN51295,Position accuracy degraded,2026-03-25,2026-03-27,2026-04-03,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,292.7
-RMA-2026-0027,AC-025,MTR-100,MTR-100-SN84756,Abnormal noise,2026-03-26,2026-03-29,2026-04-19,Dispositioned,Confirmed Failure,Magnet delamination,Manufacturing,Return to Vendor,417.9
-RMA-2026-0028,AC-015,PRP-300,PRP-300-SN54727,Damage found on preflight,2026-03-30,2026-04-01,2026-04-16,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,570.6
-RMA-2026-0029,AC-023,BAT-400,BAT-400-SN35695,Low capacity warning,2026-04-01,2026-04-05,2026-04-29,Dispositioned,Confirmed Failure,Cell swelling,Manufacturing,Return to Vendor,753.9
-RMA-2026-0030,AC-014,MTR-100,MTR-100-SN84429,High vibration alert,2026-04-09,2026-04-10,2026-04-13,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,464.3
-RMA-2026-0031,AC-031,PRP-300,PRP-300-SN94106,Damage found on preflight,2026-04-12,2026-04-14,2026-06-10,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,299.2
-RMA-2026-0032,AC-035,ESC-200,ESC-200-SN12243,Motor desync,2026-04-13,2026-04-17,2026-05-02,Dispositioned,No Fault Found,,,Return to Stock,781.5
-RMA-2026-0033,AC-007,PRP-300,PRP-300-SN37725,Damage found on preflight,2026-05-03,2026-05-04,2026-05-14,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,503.2
-RMA-2026-0034,AC-022,PRP-300,PRP-300-SN12151,Damage found on preflight,2026-05-08,2026-05-12,2026-05-17,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,490.0
-RMA-2026-0035,AC-018,PRP-300,PRP-300-SN75907,Vibration alert,2026-05-12,2026-05-16,2026-06-10,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,746.2
-RMA-2026-0036,AC-034,PRP-300,PRP-300-SN57258,Vibration alert,2026-05-16,2026-05-19,2026-06-09,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,879.4
-RMA-2026-0037,AC-040,ESC-200,ESC-200-SN94167,Motor desync,2026-05-22,2026-05-27,2026-06-16,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,875.7
-RMA-2026-0038,AC-006,MTR-100,MTR-100-SN67439,Motor temperature high,2026-06-11,2026-06-13,2026-06-28,Dispositioned,No Fault Found,,,Return to Stock,798.2
-RMA-2026-0039,AC-040,LCH-700,LCH-700-SN72514,Latch position sensor error,2026-06-12,2026-06-13,2026-08-13,Dispositioned,No Fault Found,,,Return to Stock,907.3
-RMA-2026-0040,AC-031,BAT-400,BAT-400-SN45298,Cell voltage imbalance,2026-06-17,2026-06-22,2026-07-07,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,429.4
-RMA-2026-0041,AC-037,ESC-200,ESC-200-SN87741,Thrust loss warning,2026-06-20,2026-06-23,2026-07-06,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,453.5
-RMA-2026-0042,AC-015,PRP-300,PRP-300-SN12358,Damage found on preflight,2026-06-21,2026-06-26,2026-07-05,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,739.2
-RMA-2026-0043,AC-007,ESC-200,ESC-200-SN35820,Thrust loss warning,2026-06-22,2026-06-24,2026-06-29,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,572.9
-RMA-2026-0044,AC-007,PRP-300,PRP-300-SN39018,Damage found on preflight,2026-06-30,2026-07-04,2026-07-15,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,550.6
-RMA-2026-0045,AC-009,PRP-300,PRP-300-SN73385,Vibration alert,2026-07-04,2026-07-07,2026-07-14,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,922.7
-RMA-2026-0046,AC-029,PRP-300,PRP-300-SN12132,Vibration alert,2026-07-04,2026-07-08,2026-08-06,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,963.0
-RMA-2026-0047,AC-008,PRP-300,PRP-300-SN98681,Damage found on preflight,2026-07-05,2026-07-09,2026-07-19,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,837.4
-RMA-2026-0048,AC-011,MTR-100,MTR-100-SN83251,High vibration alert,2026-07-08,2026-07-10,2026-09-07,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,637.0
-RMA-2026-0049,AC-030,LCH-700,LCH-700-SN44942,Release fault,2026-07-15,2026-07-17,2026-07-29,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,784.5
-RMA-2026-0050,AC-030,PRP-300,PRP-300-SN84117,Damage found on preflight,2026-07-18,2026-07-23,2026-08-05,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,761.6
-RMA-2026-0051,AC-007,MTR-100,MTR-100-SN81859,High vibration alert,2026-07-19,2026-07-23,2026-08-03,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,629.3
-RMA-2026-0052,AC-020,ESC-200,ESC-200-SN60105,Thrust loss warning,2026-07-23,2026-07-27,2026-08-08,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,626.9
-RMA-2026-0053,AC-014,ESC-200,ESC-200-SN72803,ESC fault code,2026-07-27,2026-07-31,2026-08-06,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,638.5
-RMA-2026-0054,AC-038,LCH-700,LCH-700-SN17130,Latch position sensor error,2026-08-02,2026-08-04,2026-08-21,Dispositioned,Confirmed Failure,Position sensor failure,Manufacturing,Return to Vendor,518.1
-RMA-2026-0055,AC-010,PRP-300,PRP-300-SN69306,Vibration alert,2026-08-02,2026-08-03,2026-08-15,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1097.0
-RMA-2026-0056,AC-018,ESC-200,ESC-200-SN22924,ESC fault code,2026-08-14,2026-08-16,2026-08-24,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,949.1
-RMA-2026-0057,AC-025,PRP-300,PRP-300-SN97680,Vibration alert,2026-08-14,2026-08-15,2026-08-23,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,690.9
-RMA-2026-0058,AC-016,LCH-700,LCH-700-SN92700,Release fault,2026-08-14,2026-08-15,2026-08-26,Dispositioned,No Fault Found,,,Return to Stock,696.1
-RMA-2026-0059,AC-013,ESC-200,ESC-200-SN65600,Motor desync,2026-08-23,2026-08-28,2026-10-23,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,684.6
-RMA-2026-0060,AC-036,PRP-300,PRP-300-SN55779,Damage found on preflight,2026-08-24,2026-08-25,2026-09-22,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,565.8
-RMA-2026-0061,AC-036,LCH-700,LCH-700-SN40354,Release fault,2026-08-26,2026-08-30,2026-09-14,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,579.9
-RMA-2026-0062,AC-023,PRP-300,PRP-300-SN78032,Vibration alert,2026-09-15,2026-09-18,2026-10-01,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,1045.7
-RMA-2026-0063,AC-018,PRP-300,PRP-300-SN59113,Damage found on preflight,2026-09-16,2026-09-17,2026-09-23,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,992.1
-RMA-2026-0064,AC-024,MTR-100,MTR-100-SN82059,Motor temperature high,2026-09-17,2026-09-19,2026-10-21,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,1182.0
-RMA-2026-0065,AC-024,BAT-400,BAT-400-SN17209,Cell voltage imbalance,2026-09-21,2026-09-22,2026-10-13,Dispositioned,Confirmed Failure,Cell swelling,Manufacturing,Return to Vendor,1202.0
-RMA-2026-0066,AC-039,GPS-500,GPS-500-SN93459,Position accuracy degraded,2026-09-22,2026-09-27,2026-10-06,Dispositioned,Confirmed Failure,Receiver failure,Manufacturing,Return to Vendor,946.0
-RMA-2026-0067,AC-031,ESC-200,ESC-200-SN35965,ESC fault code,2026-09-22,2026-09-26,2026-11-23,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,601.0
-RMA-2026-0068,AC-018,ESC-200,ESC-200-SN93602,Motor desync,2026-09-25,2026-09-28,2026-10-21,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,995.6
-RMA-2026-0069,AC-002,RAD-800,RAD-800-SN23856,Link dropout,2026-09-29,2026-10-03,2026-10-13,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,777.0
-RMA-2026-0070,AC-017,RAD-800,RAD-800-SN46939,Low RSSI,2026-10-05,2026-10-09,2026-10-20,Dispositioned,Confirmed Failure,RF amplifier failure,Manufacturing,Return to Vendor,1074.2
-RMA-2026-0071,AC-036,PRP-300,PRP-300-SN16711,Damage found on preflight,2026-10-07,2026-10-11,2026-10-31,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,702.6
-RMA-2026-0072,AC-036,PRP-300,PRP-300-SN39320,Damage found on preflight,2026-10-11,2026-10-12,2026-10-19,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,693.5
-RMA-2026-0073,AC-006,ESC-200,ESC-200-SN93520,Motor desync,2026-10-13,2026-10-14,2026-10-23,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,989.7
-RMA-2026-0074,AC-035,BAT-400,BAT-400-SN77237,Low capacity warning,2026-10-14,2026-10-15,2026-10-29,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,1058.6
-RMA-2026-0075,AC-029,PRP-300,PRP-300-SN76748,Vibration alert,2026-10-19,2026-10-22,2026-10-30,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1114.7
-RMA-2026-0076,AC-009,MTR-100,MTR-100-SN64946,High vibration alert,2026-10-19,2026-10-22,2026-11-06,Dispositioned,No Fault Found,,,Return to Stock,1080.4
-RMA-2026-0077,AC-036,ESC-200,ESC-200-SN51127,ESC fault code,2026-10-19,2026-10-20,2026-11-05,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,713.7
-RMA-2026-0078,AC-012,PRP-300,PRP-300-SN64925,Damage found on preflight,2026-10-21,2026-10-22,2026-11-09,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1142.3
-RMA-2026-0079,AC-033,ESC-200,ESC-200-SN78839,Thrust loss warning,2026-10-30,2026-11-04,2026-11-09,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,665.0
-RMA-2026-0080,AC-010,PRP-300,PRP-300-SN80331,Damage found on preflight,2026-11-06,2026-11-11,2026-11-26,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1291.1
-RMA-2026-0081,AC-012,MTR-100,MTR-100-SN46680,Abnormal noise,2026-11-07,2026-11-08,,In Analysis,,,,,1206.3
-RMA-2026-0082,AC-003,PRP-300,PRP-300-SN46113,Vibration alert,2026-11-07,2026-11-10,2026-11-19,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,765.6
-RMA-2026-0083,AC-002,GPS-500,GPS-500-SN51508,GNSS dropout,2026-11-09,2026-11-10,2026-11-15,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,877.2
-RMA-2026-0084,AC-011,ESC-200,ESC-200-SN58877,ESC fault code,2026-11-12,2026-11-13,2026-11-27,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,836.4
-RMA-2026-0085,AC-015,ESC-200,ESC-200-SN69863,Motor desync,2026-11-16,2026-11-17,2026-11-26,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,983.3
-RMA-2026-0086,AC-005,BAT-400,BAT-400-SN42291,Cell voltage imbalance,2026-11-20,2026-11-23,2026-11-30,Dispositioned,Confirmed Failure,Cell swelling,Manufacturing,Return to Vendor,705.1
-RMA-2026-0087,AC-006,PRP-300,PRP-300-SN92969,Damage found on preflight,2026-11-21,2026-11-24,2026-11-30,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1054.0
-RMA-2026-0088,AC-009,GPS-500,GPS-500-SN23308,Position accuracy degraded,2026-11-22,2026-11-24,,In Analysis,,,,,1131.4
-RMA-2026-0089,AC-026,PRP-300,PRP-300-SN27974,Vibration alert,2026-11-29,,,In Transit,,,,,1102.8
-RMA-2026-0090,AC-002,GPS-500,GPS-500-SN38841,Position accuracy degraded,2026-11-30,,,In Transit,,,,,897.9
+RMA-2025-0001,AC-033,ESC-200,ESC-200-SN75183,ESC fault code,2025-01-06,2025-01-11,2025-01-25,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,28.3
+RMA-2025-0002,AC-036,PRP-300,PRP-300-SN54084,Damage found on preflight,2025-02-24,2025-02-27,2025-05-05,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,26.0
+RMA-2025-0003,AC-018,PRP-300,PRP-300-SN34019,Damage found on preflight,2025-03-06,2025-03-07,2025-04-07,Dispositioned,No Fault Found,,,Return to Stock,55.1
+RMA-2025-0004,AC-002,MTR-100,MTR-100-SN42681,Abnormal noise,2025-03-26,2025-03-30,2025-04-16,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,173.7
+RMA-2025-0005,AC-025,PRP-300,PRP-300-SN95488,Vibration alert,2025-04-03,2025-04-07,2025-05-13,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,166.9
+RMA-2025-0006,AC-022,PRP-300,PRP-300-SN96870,Damage found on preflight,2025-04-17,2025-04-18,2025-05-01,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,74.5
+RMA-2025-0007,AC-022,PRP-300,PRP-300-SN69242,Damage found on preflight,2025-04-19,2025-04-21,2025-05-06,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,84.1
+RMA-2025-0008,AC-024,BAT-400,BAT-400-SN27950,Low capacity warning,2025-04-23,2025-04-24,2025-05-02,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,80.5
+RMA-2025-0009,AC-007,PRP-300,PRP-300-SN76372,Vibration alert,2025-04-28,2025-05-01,2025-05-25,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,98.0
+RMA-2025-0010,AC-031,ESC-200,ESC-200-SN40507,Motor desync,2025-05-05,2025-05-08,2025-06-12,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,165.6
+RMA-2025-0011,AC-003,PRP-300,PRP-300-SN32721,Damage found on preflight,2025-05-12,2025-05-14,2025-05-29,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,99.0
+RMA-2025-0012,AC-025,GPS-500,GPS-500-SN80559,Position accuracy degraded,2025-05-22,2025-05-23,2025-06-11,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,223.2
+RMA-2025-0013,AC-029,BAT-400,BAT-400-SN65769,Cell voltage imbalance,2025-06-11,2025-06-16,2025-07-04,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,106.0
+RMA-2025-0014,AC-019,BAT-400,BAT-400-SN37751,Cell voltage imbalance,2025-06-24,2025-06-26,2025-07-01,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,88.3
+RMA-2025-0015,AC-033,PRP-300,PRP-300-SN44177,Vibration alert,2025-06-30,2025-07-03,2025-07-16,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,317.8
+RMA-2025-0016,AC-016,MTR-100,MTR-100-SN51541,Motor temperature high,2025-07-03,2025-07-05,2025-07-15,Dispositioned,Confirmed Failure,Magnet delamination,Manufacturing,Return to Vendor,4.0
+RMA-2025-0017,AC-007,PRP-300,PRP-300-SN92770,Vibration alert,2025-07-16,2025-07-19,2025-10-04,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,220.1
+RMA-2025-0018,AC-039,MTR-100,MTR-100-SN92787,Motor temperature high,2025-07-20,2025-07-24,2025-08-06,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,203.5
+RMA-2025-0019,AC-016,ESC-200,ESC-200-SN37469,Motor desync,2025-08-03,2025-08-04,2025-08-29,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,,68.0
+RMA-2025-0020,AC-035,PRP-300,PRP-300-SN84196,Vibration alert,2025-08-04,2025-08-06,2025-09-14,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,146.9
+RMA-2025-0021,AC-033,PRP-300,PRP-300-SN62467,Damage found on preflight,2025-08-11,2025-08-12,2025-08-22,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,450.7
+RMA-2025-0022,AC-002,BAT-400,BAT-400-SN89612,Swelling observed,2025-08-11,2025-08-14,2025-09-09,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,444.2
+RMA-2025-0023,AC-024,PRP-300,PRP-300-SN92178,Damage found on preflight,2025-08-12,2025-08-14,2025-08-24,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,341.7
+RMA-2025-0024,AC-022,BAT-400,BAT-400-SN10075,Swelling observed,2025-08-16,2025-08-21,2025-08-28,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,330.5
+RMA-2025-0025,AC-008,MTR-100,MTR-100-SN56472,High vibration alert,2025-08-16,2025-08-17,2025-09-06,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,156.9
+RMA-2025-0026,AC-015,PRP-300,PRP-300-SN85324,Damage found on preflight,2025-08-19,2025-08-23,2025-09-07,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,107.3
+RMA-2025-0027,AC-036,PRP-300,PRP-300-SN72382,Vibration alert,2025-08-21,2025-08-25,2025-09-14,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,358.3
+RMA-2025-0028,AC-035,BAT-400,BAT-400-SN01337,Cell voltage imbalance,2025-08-26,2025-08-29,2025-09-06,Dispositioned,No Fault Found,,,Return to Stock,138.4
+RMA-2025-0029,AC-013,BAT-400,BAT-400-SN12844,Low capacity warning,2025-08-30,2025-09-01,2025-10-18,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,171.6
+RMA-2025-0030,AC-011,ESC-200,ESC-200-SN22565,ESC fault code,2025-09-13,2025-09-17,2025-09-21,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,417.6
+RMA-2025-0031,AC-018,PRP-300,PRP-300-SN54907,Vibration alert,2025-09-13,2025-09-17,2025-09-22,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,345.6
+RMA-2025-0032,AC-027,MTR-100,MTR-100-SN28138,High vibration alert,2025-09-16,2025-09-21,2025-09-27,Dispositioned,No Fault Found,,,Return to Stock,56.9
+RMA-2025-0033,AC-003,BAT-400,BAT-400-SN79568,Cell voltage imbalance,2025-09-19,2025-09-23,2025-10-18,Dispositioned,No Fault Found,,,Return to Stock,304.9
+RMA-2025-0034,AC-011,LCH-700,LCH-700-SN72210,Latch position sensor error,2025-09-22,2025-09-23,2025-10-15,Dispositioned,No Fault Found,,,Return to Stock,421.6
+RMA-2025-0035,AC-022,ESC-200,ESC-200-SN87632,Thrust loss warning,2025-09-22,2025-09-19,2025-10-02,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,400.9
+RMA-2025-0036,AC-003,MTR-100,MTR-100-SN61261,Motor temperature high,2025-09-29,2025-10-01,2025-10-09,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,317.8
+RMA-2025-0037,AC-022,ESC-200,ESC-200-SN60502,Motor desync,2025-09-30,2025-10-05,2025-12-22,Dispositioned,Confirmed Failure,MOSFET failure,Manufacturing,Return to Vendor,373.4
+RMA-2025-0038,AC-004,PRP-300,PRP-300-SN83591,Damage found on preflight,2025-10-04,2025-10-07,2025-10-11,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,50.4
+RMA-2025-0039,AC-009,PRP-300,PRP-300-SN74050,Damage found on preflight,2025-10-07,2025-10-11,2025-10-27,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,11.5
+RMA-2025-0040,AC-017,BAT-400,BAT-400-SN11049,Cell voltage imbalance,2025-10-17,2025-10-19,2025-10-30,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,230.0
+RMA-2025-0041,AC-007,PRP-300,PRP-300-SN80816,Vibration alert,2025-10-23,2025-10-27,2025-11-06,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,371.1
+RMA-2025-0042,AC-014,GPS-500,GPS-500-SN70322,Position accuracy degraded,2025-10-29,2025-11-03,2025-11-09,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,272.6
+RMA-2025-0043,AC-033,ESC-200,ESC-200-SN17530,Motor desync,2025-11-04,2025-11-07,2025-12-10,Dispositioned,No Fault Found,,,Return to Stock,643.0
+RMA-2025-0044,AC-007,BAT-400,BAT-400-SN84508,Swelling observed,2025-11-06,2025-11-11,2025-12-03,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,432.3
+RMA-2025-0045,AC-031,PRP-300,PRP-300-SN99087,Damage found on preflight,2025-11-06,2025-11-11,2025-12-25,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,492.3
+RMA-2025-0046,AC-023,RAD-800,RAD-800-SN19739,Link dropout,2025-11-11,2025-11-13,2025-11-25,Dispositioned,Confirmed Failure,Connector corrosion,Handling/Ops,Repair,68.6
+RMA-2025-0047,AC-027,PRP-300,PRP-300-SN75497,Damage found on preflight,2025-11-20,2025-11-25,2025-12-17,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,128.3
+RMA-2025-0048,AC-005,LCH-700,LCH-700-SN46500,Release fault,2025-11-28,2025-11-29,2025-12-21,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,205.8
+RMA-2025-0049,AC-013,PRP-300,PRP-300-SN70665,Vibration alert,2025-11-28,2025-11-30,2025-12-10,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,322.9
+RMA-2025-0050,AC-026,BAT-400,BAT-400-SN36446,Swelling observed,2025-12-05,2025-12-08,2025-12-22,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,534.7
+RMA-2025-0051,AC-022,PRP-300,PRP-300-SN59766,Vibration alert,2025-12-08,2025-12-12,2026-02-04,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,541.2
+RMA-2025-0052,AC-031,LCH-700,LCH-700-SN62364,Release fault,2025-12-08,2025-12-12,2025-12-20,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,561.4
+RMA-2025-0053,AC-037,BAT-400,BAT-400-SN50223,Cell voltage imbalance,2025-12-09,2025-12-10,2025-12-23,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,324.7
+RMA-2025-0054,AC-031,RAD-800,RAD-800-SN55781,Low RSSI,2025-12-10,2025-12-13,2025-12-31,Dispositioned,No Fault Found,,,Return to Stock,576.4
+RMA-2025-0055,AC-014,PRP-300,PRP-300-SN70730,Damage found on preflight,2025-12-14,2025-12-19,2025-12-30,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,378.7
+RMA-2025-0056,AC-028,PRP-300,PRP-300-SN39656,Damage found on preflight,2025-12-19,2025-12-24,2026-01-07,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,281.3
+RMA-2026-0001,AC-006,RAD-800,RAD-800-SN69962,Link dropout,2026-01-01,2026-01-04,2026-01-20,Dispositioned,No Fault Found,,,Return to Stock,557.3
+RMA-2026-0002,AC-019,PRP-300,PRP-300-SN83363,Damage found on preflight,2026-01-06,2026-01-08,2026-01-28,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,444.5
+RMA-2026-0003,AC-022,BAT-400,BAT-400-SN01337,Swelling observed,2026-01-07,2026-01-10,2026-01-17,Dispositioned,No Fault Found,,,Return to Stock,611.3
+RMA-2026-0004,AC-003,GPS-500,GPS-500-SN19647,GNSS dropout,2026-01-10,2026-01-14,2026-01-25,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,575.7
+RMA-2026-0005,AC-034,MTR-100,MTR-100-SN63791,High vibration alert,2026-01-10,2026-01-11,2026-02-03,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,565.7
+RMA-2026-0006,AC-040,PRP-300,PRP-300-SN58999,Vibration alert,2026-01-26,2026-01-29,2026-02-09,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,363.3
+RMA-2026-0007,AC-015,MTR-100,MTR-100-SN53790,Motor temperature high,2026-01-27,2026-02-01,2026-02-13,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,338.3
+RMA-2026-0008,AC-040,PRP-300,PRP-300-SN60324,Damage found on preflight,2026-01-30,2026-02-01,2026-02-25,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,352.2
+RMA-2026-0009,AC-019,PRP-300,PRP-300-SN36406,Vibration alert,2026-02-03,2026-02-05,2026-02-09,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,492.5
+RMA-2026-0010,AC-015,MTR-100,MTR-100-SN79296,Abnormal noise,2026-02-08,2026-02-10,2026-02-26,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,465.0
+RMA-2026-0011,AC-018,LCH-700,LCH-700-SN72901,Release fault,2026-02-11,2026-02-15,2026-03-13,Dispositioned,Confirmed Failure,Position sensor failure,Manufacturing,Return to Vendor,611.2
+RMA-2026-0012,AC-039,MTR-100,MTR-100-SN35172,High vibration alert,2026-02-11,2026-02-15,2026-02-23,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,587.6
+RMA-2026-0013,AC-015,ESC-200,ESC-200-SN77797,ESC fault code,2026-02-12,2026-02-15,2026-03-01,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,445.1
+RMA-2026-0014,AC-011,IMU-600,IMU-600-SN22976,Attitude estimate error,2026-02-23,2026-02-24,2026-03-10,Dispositioned,No Fault Found,,,Return to Stock,691.9
+RMA-2026-0015,AC-028,PRP-300,PRP-300-SN61720,Vibration alert,2026-02-23,2026-02-25,2026-03-07,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,414.5
+RMA-2026-0016,AC-037,MTR-100,MTR-100-SN17076,Abnormal noise,2026-02-23,2026-02-24,2026-03-19,Dispositioned,No Fault Found,,,Return to Stock,468.2
+RMA-2026-0017,AC-022,GPS-500,GPS-500-SN66954,GNSS dropout,2026-02-25,2026-02-28,2026-03-09,Dispositioned,Confirmed Failure,Antenna damage,Handling/Ops,Repair,656.4
+RMA-2026-0018,AC-033,GPS-500,GPS-500-SN33210,GNSS dropout,2026-03-05,2026-03-10,2026-03-14,Dispositioned,No Fault Found,,,Return to Stock,840.7
+RMA-2026-0019,AC-009,ESC-200,ESC-200-SN79765,ESC fault code,2026-03-12,2026-03-15,2026-03-29,Dispositioned,No Fault Found,,,Return to Stock,291.3
+RMA-2026-0020,AC-006,MTR-100,MTR-100-SN30996,Motor temperature high,2026-03-16,2026-03-20,2026-03-26,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,677.3
+RMA-2026-0021,AC-014,PRP-300,PRP-300-SN72208,Damage found on preflight,2026-03-19,2026-03-24,2026-04-11,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,585.4
+RMA-2026-0022,AC-020,PRP-300,PRP-300-SN32527,Damage found on preflight,2026-03-19,2026-03-23,2026-04-04,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,327.3
+RMA-2026-0023,AC-021,IMU-600,IMU-600-SN19971,Attitude estimate error,2026-03-23,2026-03-26,2026-04-10,Dispositioned,Confirmed Failure,Vibration-induced damage,Design,Send to Engineering,358.4
+RMA-2026-0024,AC-001,MTR-100,MTR-100-SN48218,Motor temperature high,2026-03-27,2026-03-28,2026-04-27,Dispositioned,No Fault Found,,,Return to Stock,292.7
+RMA-2026-0025,AC-029,PRP-300,PRP-300-SN35493,Damage found on preflight,2026-03-30,2026-03-31,2026-06-22,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,593.9
+RMA-2026-0026,AC-021,PRP-300,PRP-300-SN99678,Damage found on preflight,2026-04-07,2026-04-08,2026-06-11,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,391.2
+RMA-2026-0027,AC-025,MTR-100,MTR-100-SN24842,High vibration alert,2026-04-11,2026-04-16,2026-04-27,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,775.9
+RMA-2026-0028,AC-023,LCH-700,LCH-700-SN18946,Release fault,2026-04-20,2026-04-25,2026-05-16,Dispositioned,No Fault Found,,,Return to Stock,387.2
+RMA-2026-0029,AC-008,BAT-400,BAT-400-SN50667,Swelling observed,2026-04-20,2026-04-21,2026-05-13,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,591.1
+RMA-2026-0030,AC-018,MTR-100,MTR-100-SN82404,Motor temperature high,2026-04-20,2026-04-22,2026-06-20,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,700.8
+RMA-2026-0031,AC-030,MTR-100,MTR-100-SN28631,High vibration alert,2026-04-20,2026-04-24,2026-05-10,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,401.5
+RMA-2026-0032,AC-012,ESC-200,ESC-200-SN57025,Motor desync,2026-04-23,2026-04-28,2026-05-16,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,338.7
+RMA-2026-0033,AC-003,PRP-300,PRP-300-SN16122,Vibration alert,2026-05-04,2026-05-07,2026-06-26,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,786.1
+RMA-2026-0034,AC-003,BAT-400,BAT-400-SN46381,Swelling observed,2026-05-17,2026-05-21,2026-06-17,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,797.3
+RMA-2026-0035,AC-029,PRP-300,PRP-300-SN43090,Damage found on preflight,2026-05-17,2026-05-19,2026-05-28,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,702.2
+RMA-2026-0036,AC-006,MTR-100,MTR-100-SN14027,Motor temperature high,2026-05-18,2026-05-19,2026-05-31,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,769.8
+RMA-2026-0037,AC-025,BAT-400,BAT-400-SN19570,Swelling observed,2026-05-22,2026-05-23,2026-06-04,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,852.9
+RMA-2026-0038,AC-040,MTR-100,MTR-100-SN18474,High vibration alert,2026-05-22,2026-05-23,2026-06-01,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,557.9
+RMA-2026-0039,AC-021,LCH-700,LCH-700-SN69421,Latch position sensor error,2026-05-27,2026-05-30,2026-06-08,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,464.7
+RMA-2026-0040,AC-030,MTR-100,MTR-100-SN60208,High vibration alert,2026-06-07,2026-06-09,2026-06-24,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,524.0
+RMA-2026-0041,AC-028,LCH-700,LCH-700-SN23897,Latch position sensor error,2026-06-08,2026-06-12,2026-07-05,Dispositioned,No Fault Found,,,Return to Stock,642.7
+RMA-2026-0042,AC-012,RAD-800,RAD-800-SN24732,Link dropout,2026-06-10,2026-06-14,2026-07-08,Dispositioned,No Fault Found,,,Return to Stock,457.4
+RMA-2026-0043,AC-034,LCH-700,LCH-700-SN45755,Release fault,2026-06-10,2026-06-15,2026-07-07,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,786.9
+RMA-2026-0044,AC-027,MTR-100,MTR-100-SN47437,Motor temperature high,2026-06-14,2026-06-18,2026-07-10,Dispositioned,No Fault Found,,,Return to Stock,471.5
+RMA-2026-0045,AC-035,MTR-100,MTR-100-SN11910,Abnormal noise,2026-06-17,2026-06-20,2026-07-07,Dispositioned,Confirmed Failure,Magnet delamination,Manufacturing,Return to Vendor,681.1
+RMA-2026-0046,AC-040,PRP-300,PRP-300-SN68412,Vibration alert,2026-06-30,2026-07-04,2026-07-21,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,653.3
+RMA-2026-0047,AC-034,PRP-300,PRP-300-SN58890,Vibration alert,2026-07-03,2026-07-05,2026-07-16,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,836.1
+RMA-2026-0048,AC-037,PRP-300,PRP-300-SN46596,Damage found on preflight,2026-07-04,2026-07-07,2026-07-31,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,723.0
+RMA-2026-0049,AC-008,IMU-600,IMU-600-SN91911,Sensor health warning,2026-07-06,2026-07-09,2026-08-14,Dispositioned,Confirmed Failure,Vibration-induced damage,Design,Send to Engineering,716.3
+RMA-2026-0050,AC-035,ESC-200,ESC-200-SN59041,Thrust loss warning,2026-07-10,2026-07-11,2026-09-12,Dispositioned,No Fault Found,,,Return to Stock,764.1
+RMA-2026-0051,AC-030,RAD-800,RAD-800-SN42410,Link dropout,2026-07-11,2026-07-12,2026-07-30,Dispositioned,Confirmed Failure,Connector corrosion,Handling/Ops,Repair,613.5
+RMA-2026-0052,AC-018,PRP-300,PRP-300-SN31911,Vibration alert,2026-07-15,2026-07-20,2026-08-06,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,843.6
+RMA-2026-0053,AC-019,BAT-400,BAT-400-SN68130,Cell voltage imbalance,2026-07-17,2026-07-22,2026-08-10,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,792.8
+RMA-2026-0054,AC-035,PRP-300,PRP-300-SN94215,Vibration alert,2026-07-18,2026-07-22,2026-09-10,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,766.8
+RMA-2026-0055,AC-001,PRP-300,PRP-300-SN18351,Damage found on preflight,2026-07-21,2026-07-22,2026-08-04,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,560.7
+RMA-2026-0056,AC-038,PRP-300,PRP-300-SN73876,Damage found on preflight,2026-07-21,2026-07-23,2026-09-05,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,753.5
+RMA-2026-0057,AC-020,ESC-200,ESC-200-SN13957,ESC fault code,2026-07-22,2026-07-24,2026-07-29,Dispositioned,No Fault Found,,,Return to Stock,520.9
+RMA-2026-0058,AC-029,PRP-300,PRP-300-SN10369,Vibration alert,2026-07-23,2026-07-25,2026-08-06,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,813.8
+RMA-2026-0059,AC-030,BAT-400,BAT-400-SN73265,Cell voltage imbalance,2026-07-23,2026-07-24,2026-08-01,Dispositioned,No Fault Found,,,Return to Stock,599.8
+RMA-2026-0060,AC-031,MTR-100,MTR-100-SN71326,Motor temperature high,2026-07-28,2026-08-02,2026-08-10,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,888.2
+RMA-2026-0061,AC-002,PRP-300,PRP-300-SN34298,Vibration alert,2026-07-28,2026-08-02,2026-09-02,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,1086.7
+RMA-2026-0062,AC-029,ESC-200,ESC-200-SN27647,Motor desync,2026-07-29,2026-07-30,2026-08-20,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,810.2
+RMA-2026-0063,AC-025,ESC-200,ESC-200-SN94588,ESC fault code,2026-07-30,2026-08-01,2026-08-11,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,934.5
+RMA-2026-0064,AC-022,PRP-300,PRP-300-SN94984,Vibration alert,2026-07-31,2026-08-05,2026-09-30,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,975.2
+RMA-2026-0065,AC-016,PRP-300,PRP-300-SN90195,Vibration alert,2026-07-31,2026-08-02,2026-08-10,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,740.7
+RMA-2026-0066,AC-035,ESC-200,ESC-200-SN71065,Thrust loss warning,2026-08-01,2026-08-06,2026-08-15,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,816.0
+RMA-2026-0067,AC-040,LCH-700,LCH-700-SN22194,Latch position sensor error,2026-08-01,2026-08-04,2026-08-22,Dispositioned,Confirmed Failure,Actuator jam,Design,Send to Engineering,713.8
+RMA-2026-0068,AC-006,PRP-300,PRP-300-SN84297,Vibration alert,2026-08-09,2026-08-13,2026-09-08,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,953.4
+RMA-2026-0069,AC-010,PRP-300,PRP-300-SN17999,Vibration alert,2026-08-10,2026-08-14,2026-10-04,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,641.1
+RMA-2026-0070,AC-032,PRP-300,PRP-300-SN78736,Vibration alert,2026-08-12,2026-08-15,2026-09-03,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,910.9
+RMA-2026-0071,AC-025,PRP-300,PRP-300-SN64082,Damage found on preflight,2026-08-16,2026-08-20,2026-09-01,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,1013.2
+RMA-2026-0072,AC-003,BAT-400,BAT-400-SN98578,Low capacity warning,2026-08-21,2026-08-22,2026-09-09,Dispositioned,No Fault Found,,,Return to Stock,922.2
+RMA-2026-0073,AC-018,MTR-100,MTR-100-SN28331,Motor temperature high,2026-08-22,2026-08-24,2026-09-13,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,896.9
+RMA-2026-0074,AC-011,MTR-100,MTR-100-SN25087,Abnormal noise,2026-08-23,2026-08-26,2026-09-03,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,1024.0
+RMA-2026-0075,AC-024,BAT-400,BAT-400-SN37579,Cell voltage imbalance,2026-08-24,2026-08-28,2026-09-07,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,1005.5
+RMA-2026-0076,AC-019,IMU-600,IMU-600-SN88128,Sensor health warning,2026-08-26,2026-08-28,2026-09-16,Dispositioned,Confirmed Failure,Vibration-induced damage,Design,Send to Engineering,873.9
+RMA-2026-0077,AC-028,BAT-400,BAT-400-SN01337,Swelling observed,2026-08-26,2026-08-30,2026-09-19,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,770.3
+RMA-2026-0078,AC-025,PRP-300,PRP-300-SN94547,Damage found on preflight,2026-08-27,2026-09-01,2026-09-08,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1034.6
+RMA-2026-0079,AC-016,ESC-200,ESC-200-SN20416,Thrust loss warning,2026-08-30,2026-09-01,2026-09-14,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,802.1
+RMA-2026-0080,AC-001,PRP-300,PRP-300-SN86312,Vibration alert,2026-08-31,2026-09-03,2026-09-11,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,573.3
+RMA-2026-0081,AC-023,PRP-300,PRP-300-SN61127,Vibration alert,2026-09-05,2026-09-06,2026-09-25,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,740.4
+RMA-2026-0082,AC-012,MTR-100,MTR-100-SN45284,Motor temperature high,2026-09-06,2026-09-08,2026-10-08,Dispositioned,No Fault Found,,,Return to Stock,633.0
+RMA-2026-0083,AC-014,MTR-100,MTR-100-SN70577,Motor temperature high,2026-09-07,2026-09-10,2026-09-20,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,946.4
+RMA-2026-0084,AC-006,BAT-400,BAT-400-SN27504,Swelling observed,2026-09-07,2026-09-12,2026-09-16,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,1031.8
+RMA-2026-0085,AC-003,PRP-300,PRP-300-SN53870,Vibration alert,2026-09-08,2026-09-09,2026-09-26,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,982.1
+RMA-2026-0086,AC-020,IMU-600,IMU-600-SN31556,Attitude estimate error,2026-09-17,2026-09-22,2026-10-07,Dispositioned,Confirmed Failure,Vibration-induced damage,Design,Send to Engineering,662.5
+RMA-2026-0087,AC-029,BAT-400,BAT-400-SN79133,Low capacity warning,2026-09-19,2026-09-20,2026-10-13,Dispositioned,Confirmed Failure,Capacity fade,Wear-out,Scrap,900.7
+RMA-2026-0088,AC-029,ESC-200,ESC-200-SN75148,ESC fault code,2026-09-23,2026-09-24,2026-10-18,Dispositioned,No Fault Found,,,Return to Stock,932.5
+RMA-2026-0089,AC-009,ESC-200,ESC-200-SN69319,Motor desync,2026-09-24,2026-09-25,,In Analysis,,,,,603.8
+RMA-2026-0090,AC-014,ESC-200,ESC-200-SN44622,Thrust loss warning,2026-09-25,2026-09-27,2026-11-04,Dispositioned,Confirmed Failure,Connector damage,Handling/Ops,Repair,908.2
+RMA-2026-0091,AC-001,RAD-800,RAD-800-SN85784,Link dropout,2026-09-27,2026-10-02,2026-10-07,Dispositioned,Confirmed Failure,Connector corrosion,Handling/Ops,Repair,648.2
+RMA-2026-0092,AC-019,MTR-100,MTR-100-SN19307,High vibration alert,2026-10-01,2026-10-06,2026-10-21,Dispositioned,Confirmed Failure,Winding short,Manufacturing,Return to Vendor,978.2
+RMA-2026-0093,AC-037,IMU-600,IMU-600-SN72726,Sensor health warning,2026-10-01,2026-10-02,2026-10-07,Dispositioned,No Fault Found,,,Return to Stock,878.3
+RMA-2026-0094,AC-024,ESC-200,ESC-200-SN81897,Motor desync,2026-10-01,2026-10-04,2026-10-16,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,1082.8
+RMA-2026-0095,AC-035,ESC-200,ESC-200-SN21282,Thrust loss warning,2026-10-01,2026-10-04,2026-11-24,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,923.8
+RMA-2026-0096,AC-009,PRP-300,PRP-300-SN90962,Damage found on preflight,2026-10-03,2026-10-04,2026-10-24,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,698.2
+RMA-2026-0097,AC-025,MTR-100,MTR-100-SN55734,Abnormal noise,2026-10-07,2026-10-08,2026-10-17,Dispositioned,No Fault Found,,,Return to Stock,1157.7
+RMA-2026-0098,AC-018,ESC-200,ESC-200-SN63423,ESC fault code,2026-10-08,2026-10-13,,In Analysis,,,,,1003.2
+RMA-2026-0099,AC-012,ESC-200,ESC-200-SN85195,Thrust loss warning,2026-10-08,2026-10-10,2026-10-17,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,685.1
+RMA-2026-0100,AC-032,MTR-100,MTR-100-SN15604,Motor temperature high,2026-10-10,2026-10-14,,In Analysis,,,,,969.4
+RMA-2026-0101,AC-023,BAT-400,BAT-400-SN52390,Cell voltage imbalance,2026-10-10,2026-10-13,2026-10-26,Dispositioned,No Fault Found,,,Return to Stock,780.7
+RMA-2026-0102,AC-030,ESC-200,ESC-200-SN24740,ESC fault code,2026-10-10,2026-10-11,2026-10-25,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,794.7
+RMA-2026-0103,AC-007,PRP-300,PRP-300-SN84020,Damage found on preflight,2026-10-11,2026-10-15,2026-10-29,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,1116.3
+RMA-2026-0104,AC-010,PRP-300,PRP-300-SN76316,Damage found on preflight,2026-10-15,2026-10-18,,In Analysis,,,,,748.2
+RMA-2026-0105,AC-038,BAT-400,BAT-400-SN15448,Swelling observed,2026-10-16,2026-10-19,,In Analysis,,,,,919.7
+RMA-2026-0106,AC-002,PRP-300,PRP-300-SN39334,Damage found on preflight,2026-10-18,2026-10-22,2026-11-12,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,1247.1
+RMA-2026-0107,AC-030,MTR-100,MTR-100-SN11190,High vibration alert,2026-10-19,2026-10-23,2026-11-06,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,752.0
+RMA-2026-0108,AC-006,ESC-200,ESC-200-SN83286,Motor desync,2026-10-21,2026-10-23,2026-11-05,Dispositioned,No Fault Found,,,Return to Stock,1170.6
+RMA-2026-0109,AC-001,ESC-200,ESC-200-SN98449,Thrust loss warning,2026-10-22,2026-10-23,2026-11-03,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,692.2
+RMA-2026-0110,AC-006,PRP-300,PRP-300-SN42457,Damage found on preflight,2026-10-26,2026-10-28,2026-11-17,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,1161.6
+RMA-2026-0111,AC-025,PRP-300,PRP-300-SN11864,Vibration alert,2026-10-27,2026-10-30,2026-11-08,Dispositioned,Confirmed Failure,Blade crack,Manufacturing,Return to Vendor,1151.5
+RMA-2026-0112,AC-003,ESC-200,ESC-200-SN40043,Thrust loss warning,2026-10-28,2026-10-29,2026-11-13,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,991.4
+RMA-2026-0113,AC-032,PRP-300,PRP-300-SN36205,Damage found on preflight,2026-10-31,2026-11-02,2026-11-17,Dispositioned,Confirmed Failure,Impact damage,Handling/Ops,Scrap,986.8
+RMA-2026-0114,AC-016,ESC-200,ESC-200-SN67194,Motor desync,2026-11-02,2026-11-07,,In Analysis,,,,,911.1
+RMA-2026-0115,AC-025,MTR-100,MTR-100-SN95057,Abnormal noise,2026-11-03,2026-11-07,2026-11-17,Dispositioned,Confirmed Failure,Bearing wear,Wear-out,Repair,1201.0
+RMA-2026-0116,AC-036,BAT-400,BAT-400-SN21834,Cell voltage imbalance,2026-11-03,2026-11-04,2026-11-21,Dispositioned,Confirmed Failure,Cell imbalance,Manufacturing,Return to Vendor,1157.3
+RMA-2026-0117,AC-034,PRP-300,PRP-300-SN20554,Vibration alert,2026-11-04,2026-11-05,2026-11-10,Dispositioned,Confirmed Failure,Leading-edge erosion,Wear-out,Scrap,1041.8
+RMA-2026-0118,AC-029,MTR-100,MTR-100-SN20979,Abnormal noise,2026-11-06,2026-11-10,,In Analysis,,,,,1042.0
+RMA-2026-0119,AC-039,ESC-200,ESC-200-SN99674,Motor desync,2026-11-09,2026-11-11,,In Analysis,,,,,1077.1
+RMA-2026-0120,AC-002,PRP-300,PRP-300-SN72640,Vibration alert,2026-11-14,2026-11-19,,In Analysis,,,,,1303.1
+RMA-2026-0121,AC-030,ESC-200,ESC-200-SN44844,Thrust loss warning,2026-11-17,2026-11-21,2026-11-28,Dispositioned,Confirmed Failure,Over-temperature shutdown,Design,Send to Engineering,829.3
+RMA-2026-0122,AC-035,PRP-300,PRP-300-SN60881,Damage found on preflight,2026-11-18,2026-11-21,,In Analysis,,,,,939.5
+RMA-2026-0123,AC-004,ESC-200,ESC-200-SN11919,Thrust loss warning,2026-11-24,2026-11-29,,Received,,,,,720.2
+RMA-2026-0124,AC-036,MTR-100,MTR-100-SN99449,High vibration alert,2026-11-24,2026-11-27,,In Analysis,,,,,1175.0
+RMA-2026-0125,AC-022,PRP-300,PRP-300-SN70079,Damage found on preflight,2026-11-25,2026-11-30,,Received,,,,,1162.2
+RMA-2026-0126,AC-004,ESC-200,ESC-200-SN63795,ESC fault code,2026-11-30,,,In Transit,,,,,707.2
