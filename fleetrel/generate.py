@@ -3,16 +3,35 @@
 Everything here is made up. The generator exists so the toolkit can be
 demonstrated end to end without any real or proprietary data.
 
-It deliberately plants a few "stories" in the data so the analysis has
-something real to find, the same way real fleet data would:
+How it works
+------------
+Every installed part position on every aircraft is simulated individually:
 
-1. ESC over-temperature removals rise sharply starting Aug 2026
-   (the watch list should flag this).
-2. The telemetry radio has a very high No-Fault-Found rate
-   (suggests a troubleshooting gap, not a hardware problem).
-3. One battery serial number keeps coming back: it tested fine twice,
-   went back to stock, and failed a third time (a "rogue unit").
-4. Two records contain data-entry errors (validation should catch them).
+1. A new serial is installed. Each of its failure modes draws a time-to-failure
+   from a Weibull distribution (shape beta, scale eta). A separate exponential
+   draw models an unjustified removal (the part is fine: No Fault Found).
+2. Whichever comes first is the removal. A fresh serial goes in and the clock
+   restarts for that position.
+3. If nothing happens before the end of the data, the serial is still flying:
+   a "suspension" in reliability terms, written to installed_base.csv.
+   Weibull analysis needs these, or it would only ever see the failures.
+
+Weibull shape (beta) tells you what kind of failure it is:
+  beta < 1  early-life ("infant mortality"): defects that show up fast
+  beta ~ 1  random: failures that don't depend on age (e.g. impact damage)
+  beta > 1  wear-out: failures that get more likely with age
+
+Planted stories for the analysis to find
+----------------------------------------
+1. Bad supplier lot: ESCs installed in 2026 Q3 (including on 14 new aircraft
+   added to the fleet then) have an early-life over-temperature defect.
+2. Fleet aging: propeller leading-edge erosion is a wear-out mode, so removals
+   climb as the fleet accumulates hours. Worse at the desert site (sand).
+3. Coastal corrosion: telemetry radio connector corrosion is 4x more likely at
+   the coastal site.
+4. High NFF on the telemetry radio (troubleshooting gap).
+5. A rogue battery serial that keeps coming back.
+6. Two records with data-entry errors.
 """
 from __future__ import annotations
 
@@ -22,78 +41,114 @@ import numpy as np
 import pandas as pd
 
 SEED = 3
-FLEET_SIZE = 40
 START = "2025-01-01"
 END = "2026-11-30"  # the dataset's "as of" date
+INITIAL_FLEET = 36  # enter service Jan-Oct 2025
+EXPANSION_FLEET = 14  # enter service Jul-Sep 2026
 
-# For each part:
-#   qty   = how many are installed on one aircraft
-#   rate  = expected removals per 1,000 unit flight hours
-#   nff   = probability a removed part tests fine (No Fault Found)
-#   modes = (failure mode, relative weight, root-cause category, disposition)
+SITES = pd.DataFrame([
+    dict(site="SITE-A", name="Site A", climate="Desert (hot, dusty)"),
+    dict(site="SITE-B", name="Site B", climate="Coastal (humid, salt air)"),
+    dict(site="SITE-C", name="Site C", climate="Temperate"),
+])
+
+# modes: (failure mode, beta, eta in unit hours, root-cause category, disposition)
+# nff_mean: mean unit hours between unjustified removals (higher = fewer NFFs)
 CATALOG = {
     "MTR-100": dict(
-        name="Propulsion Motor", subsystem="Propulsion", qty=6, rate=0.08, nff=0.15,
+        name="Propulsion Motor", subsystem="Propulsion", qty=6, nff_mean=40000,
         symptoms=["High vibration alert", "Motor temperature high", "Abnormal noise"],
-        modes=[("Bearing wear", 0.60, "Wear-out", "Repair"),
-               ("Winding short", 0.25, "Manufacturing", "Return to Vendor"),
-               ("Magnet delamination", 0.15, "Manufacturing", "Return to Vendor")]),
+        modes=[("Bearing wear", 2.5, 3500, "Wear-out", "Repair"),
+               ("Winding short", 0.9, 60000, "Manufacturing", "Return to Vendor"),
+               ("Magnet delamination", 1.0, 90000, "Manufacturing", "Return to Vendor")]),
     "ESC-200": dict(
-        name="Electronic Speed Controller", subsystem="Propulsion", qty=6, rate=0.05, nff=0.15,
+        name="Electronic Speed Controller", subsystem="Propulsion", qty=6, nff_mean=60000,
         symptoms=["ESC fault code", "Motor desync", "Thrust loss warning"],
-        modes=[("Over-temperature shutdown", 0.30, "Design", "Send to Engineering"),
-               ("MOSFET failure", 0.40, "Manufacturing", "Return to Vendor"),
-               ("Connector damage", 0.30, "Handling/Ops", "Repair")]),
+        modes=[("Over-temperature shutdown", 1.2, 60000, "Design", "Send to Engineering"),
+               ("MOSFET failure", 1.0, 40000, "Manufacturing", "Return to Vendor"),
+               ("Connector damage", 1.0, 50000, "Handling/Ops", "Repair")]),
     "PRP-300": dict(
-        name="Propeller", subsystem="Propulsion", qty=6, rate=0.25, nff=0.05,
+        name="Propeller", subsystem="Propulsion", qty=6, nff_mean=200000,
         symptoms=["Damage found on preflight", "Vibration alert"],
-        modes=[("Impact damage", 0.45, "Handling/Ops", "Scrap"),
-               ("Leading-edge erosion", 0.40, "Wear-out", "Scrap"),
-               ("Blade crack", 0.15, "Manufacturing", "Return to Vendor")]),
+        modes=[("Leading-edge erosion", 3.0, 1800, "Wear-out", "Scrap"),
+               ("Impact damage", 1.0, 25000, "Handling/Ops", "Scrap"),
+               ("Blade crack", 0.8, 100000, "Manufacturing", "Return to Vendor")]),
     "BAT-400": dict(
-        name="Battery Pack", subsystem="Power", qty=1, rate=0.60, nff=0.10,
+        name="Battery Pack", subsystem="Power", qty=1, nff_mean=8000,
         symptoms=["Low capacity warning", "Cell voltage imbalance", "Swelling observed"],
-        modes=[("Capacity fade", 0.50, "Wear-out", "Scrap"),
-               ("Cell imbalance", 0.35, "Manufacturing", "Return to Vendor"),
-               ("Cell swelling", 0.15, "Manufacturing", "Return to Vendor")]),
+        modes=[("Capacity fade", 2.5, 1300, "Wear-out", "Scrap"),
+               ("Cell imbalance", 0.8, 15000, "Manufacturing", "Return to Vendor"),
+               ("Cell swelling", 1.0, 30000, "Manufacturing", "Return to Vendor")]),
     "GPS-500": dict(
-        name="GNSS Receiver", subsystem="Navigation", qty=1, rate=0.15, nff=0.30,
+        name="GNSS Receiver", subsystem="Navigation", qty=1, nff_mean=10000,
         symptoms=["Position accuracy degraded", "GNSS dropout"],
-        modes=[("Antenna damage", 0.50, "Handling/Ops", "Repair"),
-               ("Receiver failure", 0.50, "Manufacturing", "Return to Vendor")]),
+        modes=[("Antenna damage", 1.0, 12000, "Handling/Ops", "Repair"),
+               ("Receiver failure", 0.9, 15000, "Manufacturing", "Return to Vendor")]),
     "IMU-600": dict(
-        name="Inertial Measurement Unit", subsystem="Navigation", qty=1, rate=0.10, nff=0.20,
+        name="Inertial Measurement Unit", subsystem="Navigation", qty=1, nff_mean=15000,
         symptoms=["Attitude estimate error", "Sensor health warning"],
-        modes=[("Sensor drift", 0.60, "Wear-out", "Scrap"),
-               ("Vibration-induced damage", 0.40, "Design", "Send to Engineering")]),
+        modes=[("Sensor drift", 1.5, 12000, "Wear-out", "Scrap"),
+               ("Vibration-induced damage", 1.0, 20000, "Design", "Send to Engineering")]),
     "LCH-700": dict(
-        name="Payload Release Latch", subsystem="Payload", qty=1, rate=0.30, nff=0.20,
+        name="Payload Release Latch", subsystem="Payload", qty=1, nff_mean=8000,
         symptoms=["Release fault", "Latch position sensor error"],
-        modes=[("Actuator jam", 0.55, "Design", "Send to Engineering"),
-               ("Position sensor failure", 0.45, "Manufacturing", "Return to Vendor")]),
+        modes=[("Actuator jam", 1.3, 6000, "Design", "Send to Engineering"),
+               ("Position sensor failure", 0.9, 9000, "Manufacturing", "Return to Vendor")]),
     "RAD-800": dict(
-        name="Telemetry Radio", subsystem="Communications", qty=1, rate=0.20, nff=0.45,
+        name="Telemetry Radio", subsystem="Communications", qty=1, nff_mean=5000,
         symptoms=["Link dropout", "Low RSSI"],
-        modes=[("Connector corrosion", 0.60, "Handling/Ops", "Repair"),
-               ("RF amplifier failure", 0.40, "Manufacturing", "Return to Vendor")]),
+        modes=[("Connector corrosion", 1.5, 4000, "Handling/Ops", "Repair"),
+               ("RF amplifier failure", 1.0, 20000, "Manufacturing", "Return to Vendor")]),
 }
 
-ESC_SPIKE_START = pd.Timestamp("2026-08-01")
-ESC_SPIKE_EXTRA_RATE = 0.35  # extra over-temp removals per 1,000 unit flight hours
+# Environmental effect: multiplies the hazard (failure likelihood) of one mode at one site
+SITE_FACTORS = {
+    ("SITE-B", "RAD-800", "Connector corrosion"): 4.0,
+    ("SITE-A", "PRP-300", "Leading-edge erosion"): 2.0,
+}
+
+# Bad supplier lot: an extra early-life failure mode for units from this lot
+BAD_LOT = "ESC-26Q3"
+BAD_LOT_MODE = ("Over-temperature shutdown", 0.6, 3000, "Manufacturing", "Return to Vendor")
+
 ROGUE_SERIAL = "BAT-400-SN01337"
 
 
-def _make_fleet(rng: np.random.Generator, months: pd.PeriodIndex):
-    """Aircraft enter service over the first 10 months, then fly ~55 h/month."""
+def lot_for(part_number: str, install_date: pd.Timestamp) -> str:
+    """Lot = part family + install quarter, e.g. ESC-26Q3."""
+    return f"{part_number.split('-')[0]}-{install_date:%y}Q{install_date.quarter}"
+
+
+class _Clock:
+    """Converts an aircraft's cumulative flight hours to calendar dates and back."""
+
+    def __init__(self, util_rows: pd.DataFrame):
+        self.months = [pd.Period(m, freq="M") for m in util_rows["month"]]
+        self.hours = util_rows["flight_hours"].to_numpy()
+        self.cum_end = np.cumsum(self.hours)
+        self.total = float(self.cum_end[-1]) if len(self.cum_end) else 0.0
+
+    def date_at(self, h: float) -> pd.Timestamp:
+        i = int(np.searchsorted(self.cum_end, h, side="right"))
+        i = min(i, len(self.months) - 1)
+        start_h = self.cum_end[i] - self.hours[i]
+        frac = (h - start_h) / self.hours[i] if self.hours[i] else 0.0
+        m = self.months[i]
+        return m.start_time + pd.Timedelta(days=int(min(max(frac, 0), 0.999) * m.days_in_month))
+
+
+def _make_fleet(rng, months):
     aircraft, util = [], []
-    for i in range(FLEET_SIZE):
+    entries = [months[int(rng.integers(0, 10))] for _ in range(INITIAL_FLEET)]
+    entries += [pd.Period(f"2026-{int(rng.integers(7, 10)):02d}", freq="M") for _ in range(EXPANSION_FLEET)]
+    for i, entry in enumerate(entries):
         ac = f"AC-{i + 1:03d}"
-        entry = months[int(rng.integers(0, 10))]
-        aircraft.append(dict(aircraft_id=ac, airframe="Multirotor-X6", in_service_month=str(entry)))
+        aircraft.append(dict(aircraft_id=ac, airframe="Multirotor-X6",
+                             site=SITES["site"].iloc[i % len(SITES)], in_service_month=str(entry)))
         for m in months:
             if m >= entry:
-                hours = round(max(0.0, rng.normal(55, 12)), 1)
-                util.append(dict(month=str(m), aircraft_id=ac, flight_hours=hours))
+                util.append(dict(month=str(m), aircraft_id=ac,
+                                 flight_hours=round(max(1.0, rng.normal(55, 12)), 1)))
     return pd.DataFrame(aircraft), pd.DataFrame(util)
 
 
@@ -105,29 +160,36 @@ def _new_serial(rng, pn, used):
             return serial
 
 
-def _make_event(rng, util_row, period, pn, spec, used_serials, forced_mode=None):
-    """One part removed from one aircraft. Hidden _fields hold the 'true' outcome."""
-    removed = period.start_time + pd.Timedelta(days=int(rng.integers(0, period.days_in_month)))
-    hours_at_removal = util_row.cum_hours - rng.uniform(0, util_row.flight_hours)
+def _simulate_position(rng, ac, site, pn, spec, clock, used, removals, installed):
+    """Run one installed position (e.g. motor #3 on AC-007) from entry to END."""
+    t = 0.0  # aircraft hours at which the current serial was installed
+    while True:
+        install_date = clock.date_at(t)
+        lot = lot_for(pn, install_date)
+        modes = list(spec["modes"]) + ([BAD_LOT_MODE] if lot == BAD_LOT else [])
 
-    if forced_mode:
-        mode = next(m for m in spec["modes"] if m[0] == forced_mode)
-        is_nff = rng.random() < 0.05
-    else:
-        weights = np.array([m[1] for m in spec["modes"]])
-        mode = spec["modes"][rng.choice(len(weights), p=weights / weights.sum())]
-        is_nff = rng.random() < spec["nff"]
+        # Draw a time-to-failure for every mode; the earliest one "wins"
+        best_time, best_mode = rng.exponential(spec["nff_mean"]), None  # NFF removal
+        for mode in modes:
+            name, beta, eta, _, _ = mode
+            hazard_factor = SITE_FACTORS.get((site, pn, name), 1.0)
+            eta_eff = eta / hazard_factor ** (1 / beta)  # scales the hazard by hazard_factor
+            ttf = eta_eff * rng.weibull(beta)
+            if ttf < best_time:
+                best_time, best_mode = ttf, mode
 
-    return dict(
-        aircraft_id=util_row.aircraft_id,
-        part_number=pn,
-        serial_number=_new_serial(rng, pn, used_serials),
-        reported_symptom=str(rng.choice(spec["symptoms"])),
-        date_removed=removed,
-        aircraft_hours_at_removal=round(hours_at_removal, 1),
-        _mode=mode,
-        _nff=is_nff,
-    )
+        serial = _new_serial(rng, pn, used)
+        if t + best_time >= clock.total:  # still flying at END: a suspension
+            installed.append(dict(serial_number=serial, part_number=pn, lot=lot, aircraft_id=ac,
+                                  install_date=install_date.strftime("%Y-%m-%d"),
+                                  serial_hours=round(clock.total - t, 1)))
+            return
+        t += best_time
+        removals.append(dict(aircraft_id=ac, part_number=pn, serial_number=serial, lot=lot,
+                             reported_symptom=str(rng.choice(spec["symptoms"])),
+                             date_removed=clock.date_at(t), aircraft_hours_at_removal=round(t, 1),
+                             serial_hours_at_removal=round(best_time, 1),
+                             _mode=best_mode, _nff=best_mode is None))
 
 
 def _apply_lifecycle(df: pd.DataFrame, rng, end: pd.Timestamp) -> pd.DataFrame:
@@ -152,7 +214,7 @@ def _apply_lifecycle(df: pd.DataFrame, rng, end: pd.Timestamp) -> pd.DataFrame:
             if ev["_nff"]:
                 out.update(finding="No Fault Found", disposition="Return to Stock")
             else:
-                mode, _, root_cause, disposition = ev["_mode"]
+                mode, _, _, root_cause, disposition = ev["_mode"]
                 out.update(finding="Confirmed Failure", failure_mode=mode,
                            root_cause_category=root_cause, disposition=disposition)
         rows.append(out)
@@ -163,11 +225,11 @@ def _plant_rogue_unit(df: pd.DataFrame) -> pd.DataFrame:
     """One battery serial: NFF -> back to stock -> NFF -> back to stock -> confirmed failure."""
     batt = df[(df.part_number == "BAT-400") & (df.status == "Dispositioned")].sort_values("date_removed")
     picks = [batt.index[len(batt) // 5], batt.index[len(batt) // 2], batt.index[4 * len(batt) // 5]]
+    cols = ["serial_number", "finding", "failure_mode", "root_cause_category", "disposition"]
     for idx in picks[:2]:
-        df.loc[idx, ["serial_number", "finding", "failure_mode", "root_cause_category", "disposition"]] = \
-            [ROGUE_SERIAL, "No Fault Found", "", "", "Return to Stock"]
-    df.loc[picks[2], ["serial_number", "finding", "failure_mode", "root_cause_category", "disposition"]] = \
-        [ROGUE_SERIAL, "Confirmed Failure", "Cell imbalance", "Manufacturing", "Return to Vendor"]
+        df.loc[idx, cols] = [ROGUE_SERIAL, "No Fault Found", "", "", "Return to Stock"]
+    df.loc[picks[2], cols] = [ROGUE_SERIAL, "Confirmed Failure", "Cell imbalance", "Manufacturing",
+                              "Return to Vendor"]
     return df
 
 
@@ -188,25 +250,16 @@ def generate(out_dir: str | Path, seed: int = SEED) -> Path:
     months = pd.period_range(START, END, freq="M")
 
     aircraft, util = _make_fleet(rng, months)
-    util_c = util.sort_values(["aircraft_id", "month"]).copy()
-    util_c["cum_hours"] = util_c.groupby("aircraft_id")["flight_hours"].cumsum()
-
-    used_serials = {ROGUE_SERIAL}
-    events = []
-    for row in util_c.itertuples():
-        period = pd.Period(row.month, freq="M")
+    used, removals, installed = {ROGUE_SERIAL}, [], []
+    for ac_row in aircraft.itertuples():
+        clock = _Clock(util[util.aircraft_id == ac_row.aircraft_id])
         for pn, spec in CATALOG.items():
-            expected = row.flight_hours * spec["qty"] * spec["rate"] / 1000
-            for _ in range(rng.poisson(expected)):
-                events.append(_make_event(rng, row, period, pn, spec, used_serials))
-            if pn == "ESC-200" and period.start_time >= ESC_SPIKE_START:
-                extra = row.flight_hours * spec["qty"] * ESC_SPIKE_EXTRA_RATE / 1000
-                for _ in range(rng.poisson(extra)):
-                    events.append(_make_event(rng, row, period, pn, spec, used_serials,
-                                              forced_mode="Over-temperature shutdown"))
+            for _ in range(spec["qty"]):
+                _simulate_position(rng, ac_row.aircraft_id, ac_row.site, pn, spec, clock, used,
+                                   removals, installed)
 
-    returns = _apply_lifecycle(pd.DataFrame(events), rng, end)
-    returns = returns.sort_values("date_removed").reset_index(drop=True)
+    returns = _apply_lifecycle(pd.DataFrame(removals), rng, end)
+    returns = returns.sort_values(["date_removed", "aircraft_id"]).reset_index(drop=True)
     returns = _plant_rogue_unit(returns)
     returns = _plant_data_errors(returns, rng)
 
@@ -214,9 +267,10 @@ def generate(out_dir: str | Path, seed: int = SEED) -> Path:
     seq = returns.groupby(year).cumcount() + 1
     returns.insert(0, "rma_id", [f"RMA-{y}-{s:04d}" for y, s in zip(year, seq)])
 
-    cols = ["rma_id", "aircraft_id", "part_number", "serial_number", "reported_symptom",
+    cols = ["rma_id", "aircraft_id", "part_number", "serial_number", "lot", "reported_symptom",
             "date_removed", "date_received", "date_dispositioned", "status", "finding",
-            "failure_mode", "root_cause_category", "disposition", "aircraft_hours_at_removal"]
+            "failure_mode", "root_cause_category", "disposition", "aircraft_hours_at_removal",
+            "serial_hours_at_removal"]
     returns = returns[cols]
     for c in ["date_removed", "date_received", "date_dispositioned"]:
         returns[c] = returns[c].dt.strftime("%Y-%m-%d")
@@ -228,5 +282,7 @@ def generate(out_dir: str | Path, seed: int = SEED) -> Path:
     returns.to_csv(out / "returns.csv", index=False)
     components.to_csv(out / "components.csv", index=False)
     aircraft.to_csv(out / "aircraft.csv", index=False)
+    SITES.to_csv(out / "sites.csv", index=False)
     util.to_csv(out / "utilization.csv", index=False)
+    pd.DataFrame(installed).to_csv(out / "installed_base.csv", index=False)
     return out

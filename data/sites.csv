@@ -1,0 +1,4 @@
+site,name,climate
+SITE-A,Site A,"Desert (hot, dusty)"
+SITE-B,Site B,"Coastal (humid, salt air)"
+SITE-C,Site C,Temperate

@@ -28,6 +28,17 @@ class Dataset:
     components: pd.DataFrame
     aircraft: pd.DataFrame
     utilization: pd.DataFrame
+    # Optional: enable site analysis and Weibull life analysis when present
+    sites: pd.DataFrame | None = None
+    installed_base: pd.DataFrame | None = None
+
+    @property
+    def has_sites(self) -> bool:
+        return "site" in self.aircraft.columns
+
+    @property
+    def has_life_data(self) -> bool:
+        return self.installed_base is not None and "serial_hours_at_removal" in self.returns.columns
 
     @property
     def as_of(self) -> pd.Timestamp:
@@ -52,7 +63,10 @@ def load_dataset(data_dir: str | Path) -> Dataset:
         if c in returns:
             returns[c] = returns[c].fillna("").astype(str)
 
-    return Dataset(returns, frames["components.csv"], frames["aircraft.csv"], frames["utilization.csv"])
+    optional = {name: pd.read_csv(data_dir / f"{name}.csv")
+                for name in ("sites", "installed_base") if (data_dir / f"{name}.csv").exists()}
+    return Dataset(returns, frames["components.csv"], frames["aircraft.csv"], frames["utilization.csv"],
+                   **optional)
 
 
 def validate_returns(returns: pd.DataFrame, components: pd.DataFrame | None = None,
