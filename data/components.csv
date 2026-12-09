@@ -1,0 +1,9 @@
+part_number,name,subsystem,qty_per_aircraft
+MTR-100,Propulsion Motor,Propulsion,6
+ESC-200,Electronic Speed Controller,Propulsion,6
+PRP-300,Propeller,Propulsion,6
+BAT-400,Battery Pack,Power,1
+GPS-500,GNSS Receiver,Navigation,1
+IMU-600,Inertial Measurement Unit,Navigation,1
+LCH-700,Payload Release Latch,Payload,1
+RAD-800,Telemetry Radio,Communications,1

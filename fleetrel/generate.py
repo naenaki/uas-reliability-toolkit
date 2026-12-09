@@ -135,9 +135,9 @@ def _apply_lifecycle(df: pd.DataFrame, rng, end: pd.Timestamp) -> pd.DataFrame:
     rows = []
     for ev in df.to_dict("records"):
         received = ev["date_removed"] + pd.Timedelta(days=int(rng.integers(1, 6)))
-        analysis_days = 2 + rng.gamma(2.0, 4.0)
-        if rng.random() < 0.07:  # some analyses get stuck waiting on parts/engineering
-            analysis_days += int(rng.integers(20, 45))
+        analysis_days = 3 + rng.gamma(2.0, 6.0)
+        if rng.random() < 0.12:  # some analyses get stuck waiting on parts/engineering
+            analysis_days += int(rng.integers(25, 60))
         dispositioned = received + pd.Timedelta(days=round(analysis_days))
 
         out = dict(ev, date_received=pd.NaT, date_dispositioned=pd.NaT, status="",
