@@ -38,7 +38,38 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--out", default="reports/reliability_report.html")
             p.add_argument("--img-dir", default=None, help="also save charts as PNG here")
 
+    fl = sub.add_parser("flightlogs", help="screen real public PX4 flight logs for health outliers")
+    fl.add_argument("--n", type=int, default=30, help="number of flights to screen")
+    fl.add_argument("--seed", type=int, default=7)
+    fl.add_argument("--index", default=".cache/dbinfo.json", help="PX4 log index (downloaded if missing)")
+    fl.add_argument("--cache", default=".cache/logs", help="where downloaded .ulg files are kept")
+    fl.add_argument("--out", default="data_real/flight_screening.csv")
+    fl.add_argument("--report", default="reports/flight_health_report.html")
+    fl.add_argument("--img-dir", default=None)
+    fl.add_argument("--report-only", action="store_true", help="rebuild the report from --out without downloading")
+
     args = parser.parse_args(argv)
+
+    if args.command == "flightlogs":
+        from pathlib import Path
+
+        from . import flightlogs
+        from .flight_report import build_flight_report
+        out = Path(args.out)
+        if not args.report_only:
+            index = Path(args.index)
+            if not index.exists():
+                print(f"Downloading PX4 log index (~400 MB) to {index} ...")
+                index.parent.mkdir(parents=True, exist_ok=True)
+                import urllib.request
+                urllib.request.urlretrieve(flightlogs.INDEX_URL, index)
+            df = flightlogs.fetch_and_screen(index, args.cache, args.n, args.seed)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            df.to_csv(out, index=False)
+            print(f"Screened {len(df)} flights -> {out}")
+        df = pd.read_csv(out, keep_default_na=True).fillna({"flags": ""})
+        print(f"Report written to {build_flight_report(df, args.report, args.img_dir)}")
+        return 0
 
     if args.command == "generate":
         out = generate(args.out, **({"seed": args.seed} if args.seed is not None else {}))
