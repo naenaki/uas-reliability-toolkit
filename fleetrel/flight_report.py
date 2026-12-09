@@ -102,6 +102,9 @@ def build_flight_report(df: pd.DataFrame, out_path, img_dir=None) -> Path:
 
     mapping = pd.DataFrame([{"Health indicator": lbl, "Bad direction": d, "Points to": parts}
                             for lbl, _, d, parts in METRICS.values()])
+    dq = df[df.get("data_issues", pd.Series("", index=df.index)).fillna("") != ""]
+    dq_html = _table(pd.DataFrame({"Flight": dq["log_id"].str[:8] + "…", "Excluded value": dq["data_issues"]}),
+                     "No implausible values found.") if "data_issues" in df else "<p class='muted'>Not recorded.</p>"
     shown = ["log_date", "sys_hw", "armed_minutes"] + list(METRICS) + ["flags"]
     all_tbl = df[shown].round(3)
 
@@ -133,6 +136,11 @@ themselves.</p>
 <h2>Flagged flights</h2>
 <p class="muted">Click a flight to open the original log in PX4 Flight Review and check the result yourself.</p>
 {flagged_html}
+
+<h2>Data quality</h2>
+<p class="muted">Real logs come from real setups, some misconfigured. Physically implausible values were
+excluded from the benchmark rather than allowed to distort it:</p>
+{dq_html}
 
 <h2>All screened flights</h2>{_table(all_tbl)}
 

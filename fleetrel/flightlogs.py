@@ -43,6 +43,16 @@ METRICS = {
     "motor_imbalance": ("Motor output imbalance", "", "high", "Motor, ESC, propeller, or CG"),
 }
 
+# Plausibility limits. Real logs come from real (sometimes misconfigured) setups: a battery
+# with its cell count left at 1, an uncalibrated current sensor, a GPS that reports 0 error.
+# Values outside these ranges are physically implausible, so they're dropped and the reason
+# is recorded instead of letting them distort the benchmark.
+PLAUSIBLE = {
+    "cell_v_min": (2.5, 4.5, "cell count not configured"),
+    "pack_resistance_mohm": (2.0, 500.0, "current sensor not calibrated"),
+    "gps_eph_p95": (0.01, 100.0, "GPS accuracy not reported"),
+}
+
 MANIFEST_COLS = ["log_id", "log_date", "sys_hw", "ver_sw_release", "mav_type", "airframe_name", "duration_s"]
 
 
@@ -143,9 +153,16 @@ def screen_log(path: str | Path) -> dict:
         if len(means) >= 4:
             m["motor_imbalance"] = float((max(means) - min(means)) / np.mean(means))
 
+    issues = []
+    for col, (lo, hi, why) in PLAUSIBLE.items():
+        if not np.isnan(m[col]) and not lo <= m[col] <= hi:
+            issues.append(f"{col}: {why} ({m[col]:.3g})")
+            m[col] = np.nan
+
     errors = sum(1 for msg in u.logged_messages if _level(msg) <= 3)
     warnings = sum(1 for msg in u.logged_messages if _level(msg) == 4)
-    return dict(m, armed_minutes=round(armed_s / 60, 1), logged_errors=errors, logged_warnings=warnings)
+    return dict(m, armed_minutes=round(armed_s / 60, 1), logged_errors=errors, logged_warnings=warnings,
+                data_issues="; ".join(issues))
 
 
 def _level(msg) -> int:
